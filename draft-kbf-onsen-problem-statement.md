@@ -92,10 +92,14 @@ of complex, multi-domain services easier to implement and manage.
 
 However, operators have reported persistent challenges in
 operationalizing these abstractions in a consistent, scalable, and
-automatable manner.  This document describes the problem space for
-the ONSEN Working Group, identifying the operational gaps and
-deficiencies in existing IETF service and network abstraction models
-that complicate, or prevent effective end-to-end automation.  The
+automatable manner.  This document describes the problem space for the ONSEN Working
+Group, identifying the operational gaps and deficiencies in existing
+IETF service and network abstraction models. These gaps complicate
+or prevent automation in two ways: within a single service type,
+from the service model through the network model down to the
+devices, and across service types, where models defined
+independently are difficult to combine and to implement with common
+tooling. The
 problems documented here are initially drawn from operator
 experience, and from the findings of the IAB NEMOPS Workshop.
 
