@@ -302,7 +302,7 @@ SAIN ([RFC9417], [RFC9418]) addresses observability internally within
 the provider domain through an assurance graph that enables operators
 to troubleshoot outages.  It is not designed to be exposed to
 customers or to the service model layer.  SAIN can contribute through
-a feedback loop from the SAIN Controller to the Service Orchestrator,
+a feedback loop from the SAIN Collector to the Service Orchestrator,
 which would then populate relevant state in LxSM/LxNM; however, that
 interworking is not currently defined.
 
