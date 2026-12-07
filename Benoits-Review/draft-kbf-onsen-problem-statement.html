@@ -20,16 +20,12 @@ provisioning within the necessary domains, making the implementation
 of complex, multi-domain services easier to implement and manage. 
        However, operators have reported persistent challenges in
 operationalizing these abstractions in a consistent, scalable, and
-automatable manner.  This document describes the problem space for the ONSEN Working
-Group, identifying the operational gaps and deficiencies in existing
-IETF service and network abstraction models. These gaps complicate
-or prevent automation in two ways: within a single service type,
-from the service model through the network model down to the
-devices, and across service types, where models defined
-independently are difficult to combine and to implement with common
-tooling. The
-problems documented here are initially drawn from operator
-experience, and from the findings of the IAB NEMOPS Workshop. 
+automatable manner.  This document describes the problem space for
+the ONSEN Working Group, identifying the operational gaps and
+deficiencies in existing IETF service and network abstraction models.
+These gaps hinder automation both within a single service type and
+across service types.  The problems documented here are initially
+drawn from operator experience and from the IAB NEMOPS workshop. 
        It is a living draft, not intended for publication as an RFC, and
 will be updated with new problem descriptions as the ONSEN work
 proceeds.  This document does not propose solutions, protocols, or
@@ -1074,7 +1070,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Barguil, et al.</td>
-<td class="center">Expires 9 June 2027</td>
+<td class="center">Expires 10 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1087,12 +1083,12 @@ svg {
 <dd class="internet-draft">draft-kbf-onsen-problem-statement-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-06" class="published">6 December 2026</time>
+<time datetime="2026-12-07" class="published">7 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-09">9 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-10">10 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1124,16 +1120,12 @@ provisioning within the necessary domains, making the implementation
 of complex, multi-domain services easier to implement and manage.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <p id="section-abstract-2">However, operators have reported persistent challenges in
 operationalizing these abstractions in a consistent, scalable, and
-automatable manner.  This document describes the problem space for the ONSEN Working
-Group, identifying the operational gaps and deficiencies in existing
-IETF service and network abstraction models. These gaps complicate
-or prevent automation in two ways: within a single service type,
-from the service model through the network model down to the
-devices, and across service types, where models defined
-independently are difficult to combine and to implement with common
-tooling. The
-problems documented here are initially drawn from operator
-experience, and from the findings of the IAB NEMOPS Workshop.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
+automatable manner.  This document describes the problem space for
+the ONSEN Working Group, identifying the operational gaps and
+deficiencies in existing IETF service and network abstraction models.
+These gaps hinder automation both within a single service type and
+across service types.  The problems documented here are initially
+drawn from operator experience and from the IAB NEMOPS workshop.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
 <p id="section-abstract-3">It is a living draft, not intended for publication as an RFC, and
 will be updated with new problem descriptions as the ONSEN work
 proceeds.  This document does not propose solutions, protocols, or
@@ -1174,7 +1166,7 @@ new data models.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 9 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 10 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1225,6 +1217,17 @@ new data models.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
             <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-structural-lxnm-lxsm-proble" class="internal xref">Structural LxNM/LxSM Problems</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-integration-within-a-single" class="internal xref">Integration Within a Single Service Type</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
+                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-composition-across-service-" class="internal xref">Composition Across Service Types</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
+                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-lack-of-design-guidance-for" class="internal xref">Lack of Design Guidance for Service and Network Models</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
             <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-limited-observability-and-s" class="internal xref">Limited Observability and Service Assurance</a></p>
@@ -1294,16 +1297,16 @@ automating the provisioning and management of service provider
 connectivity services.  These include models such as L3SM <span>[<a href="#RFC8299" class="cite xref">RFC8299</a>]</span>,
 L3NM <span>[<a href="#RFC9182" class="cite xref">RFC9182</a>]</span>, L2SM <span>[<a href="#RFC8466" class="cite xref">RFC8466</a>]</span>, L2NM <span>[<a href="#RFC9291" class="cite xref">RFC9291</a>]</span> and Service Attachment
 Points (SAPs) <span>[<a href="#RFC9408" class="cite xref">RFC9408</a>]</span>.  A new YANG model for the Network Slice
-Service <span>[<a href="#RFC9543" class="cite xref">RFC9543</a>]</span>, is currently being authored:
+Service <span>[<a href="#RFC9543" class="cite xref">RFC9543</a>]</span> is currently being authored:
 <span>[<a href="#I-D.ietf-teas-ietf-network-slice-nbi-yang" class="cite xref">I-D.ietf-teas-ietf-network-slice-nbi-yang</a>]</span>.<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">While some of these abstractions have been deployed, operators report
-persistent challenges in operationalizing them.  As highlighted by
-the IAB NEMOPS Workshop <span>[<a href="#NEMOPS" class="cite xref">NEMOPS</a>]</span>, these challenges are systemic and
-operational in nature.  They are not confined to a specific
-technology or service type, but reoccur across abstraction domains
-and deployment environments.<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">In addition, despite the availability of numerous YANG data models -
-covering configuration, assurance, and fault management - and the
+persistent challenges in operationalizing them.  As highlighted in
+the IAB NEMOPS workshop report <span>[<a href="#RFC9968" class="cite xref">RFC9968</a>]</span>, these challenges are
+systemic and operational in nature.  They are not confined to a
+specific technology or service type, but reoccur across abstraction
+domains and deployment environments.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">In addition, despite the availability of numerous YANG data models
+(covering configuration, assurance, and fault management) and the
 ongoing effort to make these models coexist within a common framework
 under the IETF umbrella, operators continue to face significant
 challenges in operationalizing YANG-based service APIs in a
@@ -1312,20 +1315,28 @@ the L3SM, L2SM, L3NM, L2NM, AC/SAP abstractions and Network Slice
 Service each address specific aspects of service delivery, it is not
 always clear which models should be used together, in which
 scenarios, or to what extent a given implementation actually supports
-the full model.  The usage of these APIs remains fragmented - often
-partially implemented - and difficult to automate end-to-end.  In
+the full model.  The usage of these APIs remains fragmented (often
+partially implemented) and difficult to automate end-to-end.  In
 practice, APIs generated from similar YANG models often differ in
 service semantics, and the lack of clear guidance on model
 composition and interoperability complicates integration across
 systems, vendors, and deployment environments.<a href="#section-1-3" class="pilcrow">¶</a></p>
-<p id="section-1-4">The Operationalizing Network and SErvice abstractioNs (ONSEN) Working
+<p id="section-1-4">These challenges fall into two problem spaces.  The first is
+automation within a single service type: a service ordered through a
+customer service model (for example, the L3SM) has to be translated
+into the corresponding network model (the L3NM) and then into device
+models, and its state has to be reported back up the same stack.  The
+second is automation across service types: service models such as the
+L2SM, L3SM, ACaaS, and NSS are defined independently, which makes
+them difficult to combine and to implement with common tooling.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-5">The Operationalizing Network and SErvice abstractioNs (ONSEN) Working
 Group is chartered to address this problem space by focusing on the
 operational aspects of network and service abstractions.  It aims to
 make it easier to implement and use the IETF's service and network
 abstractions, with the goal of improving network automation,
-operational efficiency, and interoperability.<a href="#section-1-4" class="pilcrow">¶</a></p>
-<p id="section-1-5">This document defines the problem space for ONSEN.  It does not propose
-solutions, protocols, or new data models.<a href="#section-1-5" class="pilcrow">¶</a></p>
+operational efficiency, and interoperability.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-6">This document defines the problem space for ONSEN.  It does not propose
+solutions, protocols, or new data models.<a href="#section-1-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="conventions-and-definitions">
@@ -1333,67 +1344,143 @@ solutions, protocols, or new data models.<a href="#section-1-5" class="pilcrow">
       <h2 id="name-conventions-and-definitions">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-definitions" class="section-name selfRef">Conventions and Definitions</a>
       </h2>
-<p id="section-2-1">The following terms are used in this document:<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-1">This document makes use of the following terms defined in <span>[<a href="#RFC7950" class="cite xref">RFC7950</a>]</span>.
+For the reader's convenience, their definitions are copied below:<a href="#section-2-1" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlParallel" id="section-2-2">
-        <dt id="section-2-2.1">AC:</dt>
+        <dt id="section-2-2.1">Data Model:</dt>
         <dd style="margin-left: 1.5em" id="section-2-2.2">
-          <p id="section-2-2.2.1">Attachment Circuit<a href="#section-2-2.2.1" class="pilcrow">¶</a></p>
+          <p id="section-2-2.2.1">A data model describes how data is represented and accessed.<a href="#section-2-2.2.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.3">Abstraction:</dt>
+<dt id="section-2-2.3">Module:</dt>
         <dd style="margin-left: 1.5em" id="section-2-2.4">
-          <p id="section-2-2.4.1">The process of defining simplified, high-level constructs that
+          <p id="section-2-2.4.1">A YANG module defines hierarchies of schema nodes.  With its
+definitions and the definitions it imports or includes from
+elsewhere, a module is self-contained and "compilable".<a href="#section-2-2.4.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+<p id="section-2-3">This document makes use of the following terms defined in <span>[<a href="#RFC8309" class="cite xref">RFC8309</a>]</span>.
+For the reader's convenience, the first part of their definitions is
+copied below:<a href="#section-2-3" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-2-4">
+        <dt id="section-2-4.1">Customer:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-4.2">
+          <p id="section-2-4.2.1">This term refers to someone who purchases a service (including
+connectivity) from a network operator.<a href="#section-2-4.2.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-4.3">Service Model:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-4.4">
+          <p id="section-2-4.4.1">A service model is a specific type of data model.  It describes a
+service and the parameters of the service in a portable way that can
+be used uniformly and independent of the equipment and operating
+environment.<a href="#section-2-4.4.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+<p id="section-2-5"><span>[<a href="#RFC8309" class="cite xref">RFC8309</a>]</span> further divides service models into customer service models
+and service delivery models.<a href="#section-2-5" class="pilcrow">¶</a></p>
+<p id="section-2-6">This document makes use of the following terms defined in <span>[<a href="#RFC8969" class="cite xref">RFC8969</a>]</span>.
+For the reader's convenience, their definitions are copied below:<a href="#section-2-6" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-2-7">
+        <dt id="section-2-7.1">Network Model:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-7.2">
+          <p id="section-2-7.2.1">Describes a network-level abstraction (or a subset of aspects of a
+network infrastructure), including devices and their subsystems, and
+relevant protocols operating at the link and network layers across
+multiple devices.  This model corresponds to the network
+configuration model discussed in <span>[<a href="#RFC8309" class="cite xref">RFC8309</a>]</span>.<a href="#section-2-7.2.1" class="pilcrow">¶</a></p>
+<p id="section-2-7.2.2">It can be used by a network operator to allocate resources (e.g.,
+tunnel resource, topology resource) for the service or schedule
+resources to meet the service requirements defined in a service
+model.<a href="#section-2-7.2.2" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-7.3">Device Model:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-7.4">
+          <p id="section-2-7.4.1">Refers to the Network Element YANG data model described in <span>[<a href="#RFC8199" class="cite xref">RFC8199</a>]</span>
+or the device configuration model discussed in <span>[<a href="#RFC8309" class="cite xref">RFC8309</a>]</span>.<a href="#section-2-7.4.1" class="pilcrow">¶</a></p>
+<p id="section-2-7.4.2">Device models are also used to refer to model a function embedded in
+a device (e.g., Network Address Translation (NAT) <span>[<a href="#RFC8512" class="cite xref">RFC8512</a>]</span>, Access
+Control Lists (ACLs) <span>[<a href="#RFC8519" class="cite xref">RFC8519</a>]</span>).<a href="#section-2-7.4.2" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+<p id="section-2-8">In addition, this document uses the following terms and abbreviations:<a href="#section-2-8" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-2-9">
+        <dt id="section-2-9.1">AC:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-9.2">
+          <p id="section-2-9.2.1">Attachment Circuit<a href="#section-2-9.2.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-9.3">ACaaS:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-9.4">
+          <p id="section-2-9.4.1">Attachment Circuit as a Service <span>[<a href="#RFC9834" class="cite xref">RFC9834</a>]</span><a href="#section-2-9.4.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-9.5">Abstraction:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-9.6">
+          <p id="section-2-9.6.1">The process of defining simplified, high-level constructs that
 represent network and service-level capabilities, while hiding the
 details of their underlying realization.  Abstraction enables
 interaction between management and automation systems without
 requiring direct exposure of device-specific configurations or
-protocol behaviors.<a href="#section-2-2.4.1" class="pilcrow">¶</a></p>
+protocol behaviors.<a href="#section-2-9.6.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.5">BSS:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.6">
-          <p id="section-2-2.6.1">Business Support System<a href="#section-2-2.6.1" class="pilcrow">¶</a></p>
+<dt id="section-2-9.7">BSS:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-9.8">
+          <p id="section-2-9.8.1">Business Support System<a href="#section-2-9.8.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.7">LxNM:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.8">
-          <p id="section-2-2.8.1">Layer x Network Model (L2NM or L3NM)<a href="#section-2-2.8.1" class="pilcrow">¶</a></p>
+<dt id="section-2-9.9">LxNM:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-9.10">
+          <p id="section-2-9.10.1">Layer x Network Model (L2NM or L3NM)<a href="#section-2-9.10.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.9">LxSM:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.10">
-          <p id="section-2-2.10.1">Layer x Service Model (L2SM or L3SM)<a href="#section-2-2.10.1" class="pilcrow">¶</a></p>
+<dt id="section-2-9.11">LxSM:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-9.12">
+          <p id="section-2-9.12.1">Layer x Service Model (L2SM or L3SM)<a href="#section-2-9.12.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.11">NEMOPS:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.12">
-          <p id="section-2-2.12.1">Next Era of Network Management Operations<a href="#section-2-2.12.1" class="pilcrow">¶</a></p>
+<dt id="section-2-9.13">NEMOPS:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-9.14">
+          <p id="section-2-9.14.1">Next Era of Network Management Operations.  An IAB workshop held
+online from 3 to 5 December 2024, as a follow-up to the 2002 IAB
+Network Management Workshop <span>[<a href="#RFC3535" class="cite xref">RFC3535</a>]</span>.  The workshop report is
+published as <span>[<a href="#RFC9968" class="cite xref">RFC9968</a>]</span>.<a href="#section-2-9.14.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.13">ONSEN:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.14">
-          <p id="section-2-2.14.1">Operationalizing Network and SErvice abstractioNs<a href="#section-2-2.14.1" class="pilcrow">¶</a></p>
+<dt id="section-2-9.15">NSS:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-9.16">
+          <p id="section-2-9.16.1">Network Slice Service <span>[<a href="#RFC9543" class="cite xref">RFC9543</a>]</span><a href="#section-2-9.16.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.15">OSS:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.16">
-          <p id="section-2-2.16.1">Operations Support System<a href="#section-2-2.16.1" class="pilcrow">¶</a></p>
+<dt id="section-2-9.17">ONSEN:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-9.18">
+          <p id="section-2-9.18.1">Operationalizing Network and SErvice abstractioNs<a href="#section-2-9.18.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.17">SLO:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.18">
-          <p id="section-2-2.18.1">Service Level Objective<a href="#section-2-2.18.1" class="pilcrow">¶</a></p>
+<dt id="section-2-9.19">OSS:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-9.20">
+          <p id="section-2-9.20.1">Operations Support System<a href="#section-2-9.20.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.19">Service Model Intent:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.20">
-          <p id="section-2-2.20.1">The desired service behavior expressed by an operator through a
-service model (LxSM), as described in <span>[<a href="#RFC8309" class="cite xref">RFC8309</a>]</span>.  This refers to
-the set of customer requirements -- connectivity, performance,
-availability -- submitted to the orchestration layer and expected to
-be maintained by the network over time.  When this document uses the
-term "service intent", it refers to Service Model Intent in this
-sense.<a href="#section-2-2.20.1" class="pilcrow">¶</a></p>
+<dt id="section-2-9.21">SLO:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-9.22">
+          <p id="section-2-9.22.1">Service Level Objective<a href="#section-2-9.22.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-9.23">Service Model Intent:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-9.24">
+          <p id="section-2-9.24.1">The desired service behavior expressed by an operator through a
+customer service model (LxSM), as described in <span>[<a href="#RFC8309" class="cite xref">RFC8309</a>]</span>.  This
+refers to the set of customer requirements (connectivity,
+performance, availability) submitted to the orchestration layer and
+expected to be maintained by the network over time.  When this
+document uses the term "service intent", it refers to Service Model
+Intent in this sense.<a href="#section-2-9.24.1" class="pilcrow">¶</a></p>
 </dd>
       <dd class="break"></dd>
 </dl>
@@ -1404,7 +1491,7 @@ sense.<a href="#section-2-2.20.1" class="pilcrow">¶</a></p>
       <h2 id="name-problem-area-qualification-">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-problem-area-qualification-" class="section-name selfRef">Problem Area Qualification Criteria</a>
       </h2>
-<p id="section-3-1">The ONSEN problem space has been divided into five main areas. These
+<p id="section-3-1">The ONSEN problem space has been divided into five main areas.  These
 areas were chosen to enable work in each area to advance independently
 as much as possible.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <ul class="normal">
@@ -1414,18 +1501,19 @@ the existing LxNM and LxSM models that can be resolved with
 backward-compatible updates.<a href="#section-3-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-2.2">
-          <p id="section-3-2.2.1">Structural LxNM/LxSM Problems: More significant structural problems with
-the LxNM and/or LxSM models that may require deeper changes.<a href="#section-3-2.2.1" class="pilcrow">¶</a></p>
+          <p id="section-3-2.2.1">Structural LxNM/LxSM Problems: More significant structural problems
+with the LxNM and/or LxSM models that may require deeper changes.<a href="#section-3-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-2.3">
-          <p id="section-3-2.3.1">Limited observability and service assurance: Absence of a standardized
-approach and the relevant model constructs for reporting operational
-state and service health.<a href="#section-3-2.3.1" class="pilcrow">¶</a></p>
+          <p id="section-3-2.3.1">Limited observability and service assurance: Inconsistencies in how
+the service and network models report operational state, and the
+absence of model constructs for reporting service health and SLO
+compliance.<a href="#section-3-2.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-2.4">
           <p id="section-3-2.4.1">OSS/BSS interface and API interoperability: Problems related to the
-interworking between YANG-based service models and the northbound APIs
-exposed by orchestrators toward OSS/BSS systems.<a href="#section-3-2.4.1" class="pilcrow">¶</a></p>
+interworking between YANG-based service models and the northbound
+APIs exposed by orchestrators toward OSS/BSS systems.<a href="#section-3-2.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-2.5">
           <p id="section-3-2.5.1">Insufficient guidance for YANG-based orchestration: Problems arising
@@ -1433,9 +1521,26 @@ from the lack of concrete guidance or examples on how to deploy and
 combine the LxNM and LxSM models in practice.<a href="#section-3-2.5.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-3-3">Finally, the Items for Future Study section captures problem areas that
-are recognized by the WG but are not sufficiently developed or
-prioritized for inclusion in the current work.<a href="#section-3-3" class="pilcrow">¶</a></p>
+<p id="section-3-3">A problem is included in this document when it meets all of the
+following criteria:<a href="#section-3-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3-4.1">
+          <p id="section-3-4.1.1">It has been reported by operators, or by implementers on behalf of
+operators, on the ONSEN mailing list, at an ONSEN session, or at the
+IAB NEMOPS workshop (see the workshop report <span>[<a href="#RFC9968" class="cite xref">RFC9968</a>]</span>).<a href="#section-3-4.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-3-4.2">
+          <p id="section-3-4.2.1">It falls within the ONSEN charter.<a href="#section-3-4.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-3-4.3">
+          <p id="section-3-4.3.1">It is not already addressed by another IETF working group.  Where
+another working group addresses part of it, this document records the
+dependency.<a href="#section-3-4.3.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-3-5">Problems that do not yet meet these criteria, typically because the
+operational need or the scope is not yet clear, are listed in the
+Items for Future Study section.<a href="#section-3-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="missing-lxsm-and-lxnm-functionality">
@@ -1446,15 +1551,20 @@ prioritized for inclusion in the current work.<a href="#section-3-3" class="pilc
 <p id="section-4-1">Operators who use the LxSM and LxNM models in real-world deployments
 report that the models do not provide the constructs needed to
 express the full range of service behaviors and operational
-requirements. This section lists a number of YANG backward compatible
-enhancements to these models.<a href="#section-4-1" class="pilcrow">¶</a></p>
+requirements.  This section lists enhancements that are expected to
+be published as backward-compatible revisions of these models, that
+is, as new minor versions in the sense of YANG Semver
+<span>[<a href="#I-D.ietf-netmod-yang-semver" class="cite xref">I-D.ietf-netmod-yang-semver</a>]</span>.  Problems that require non-backward
+compatible revisions (new major versions) are described in the
+Structural LxNM/LxSM Problems section.<a href="#section-4-1" class="pilcrow">¶</a></p>
 <div id="lxnm-updates">
 <section id="section-4.1">
         <h3 id="name-lxnm-updates">
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-lxnm-updates" class="section-name selfRef">LxNM Updates</a>
         </h3>
-<p id="section-4.1-1">The operator-driven LxNM updates effort <span>[<a href="#LxNM-Updates" class="cite xref">LxNM-Updates</a>]</span> captures
-concrete update requests and implementation feedback.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-1">The operator-driven LxNM updates effort, hosted in the ONSEN Working
+Group GitHub repository <span>[<a href="#LxNM-Updates" class="cite xref">LxNM-Updates</a>]</span>, captures concrete update
+requests and implementation feedback.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="on-demand-and-scheduled-service-operations">
@@ -1471,7 +1581,7 @@ SD-WAN-like dynamic VPN capabilities, this gap becomes a concrete
 operational blocker.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
 <p id="section-4.2-2"><span>[<a href="#RFC9922" class="cite xref">RFC9922</a>]</span> defines a generic model for scheduling that could be bound
 to LxSM service instances.  ONSEN can leverage this model to define
-how dynamic scheduling can be applied to the LxSM service models.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
+how dynamic scheduling can be applied to the LxSM.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1481,36 +1591,76 @@ how dynamic scheduling can be applied to the LxSM service models.<a href="#secti
       <h2 id="name-structural-lxnm-lxsm-proble">
 <a href="#section-5" class="section-number selfRef">5. </a><a href="#name-structural-lxnm-lxsm-proble" class="section-name selfRef">Structural LxNM/LxSM Problems</a>
       </h2>
-<p id="section-5-1">Both during the NEMOPS workshop and as part of the ONSEN working group
-forming BoF session, operators have reported various difficulties which
-they experienced in implementing and using these models.<a href="#section-5-1" class="pilcrow">¶</a></p>
-<p id="section-5-2">The RFC 8969 framework <span>[<a href="#RFC8969" class="cite xref">RFC8969</a>]</span> proposes a hierarchical three-layer
-approach: Service, Network, and Device, intended to promote reusability
-and prevent feature duplication across management layers. Operators who
-followed this hierarchical approach and elected to deploy both LxSM and
-LxNM together did so in alignment with that architecture. They report
-challenges in integrating the two models effectively, due to differences
-in parameter naming, data types, and the lack of guidance on integration
-logic.<a href="#section-5-2" class="pilcrow">¶</a></p>
-<p id="section-5-3">In the absence of standardized integration guidance, operators have
-resolved these challenges by implementing bespoke adaptation logic outside
-the abstraction framework. The consequence is that each such deployment
-produces a custom, closed integration layer that is tightly coupled to a
-specific vendor stack or orchestrator implementation. These solutions are
-difficult to share, extend, or migrate, and reproduce the same integration
-effort across independent deployments.<a href="#section-5-3" class="pilcrow">¶</a></p>
-<p id="section-5-4">Some operators report difficulties in selecting the relevant
-service model(s) for a given deployment scenario, and in applying
-them in real-world deployments.  The L2SM <span>[<a href="#RFC8466" class="cite xref">RFC8466</a>]</span>, L3SM <span>[<a href="#RFC8299" class="cite xref">RFC8299</a>]</span>,
-ACaaS <span>[<a href="#RFC9834" class="cite xref">RFC9834</a>]</span>, and NSS <span>[<a href="#I-D.ietf-teas-ietf-network-slice-nbi-yang" class="cite xref">I-D.ietf-teas-ietf-network-slice-nbi-yang</a>]</span>
-all define service abstractions at a similar level in adjacent
-domains.  Insufficient guidance exists on how to effectively use and
-compose these service models in practice.<a href="#section-5-4" class="pilcrow">¶</a></p>
-<p id="section-5-5">Overall, the working group would benefit from collecting operator's
-concrete implementation experiences and best practices around the
-LxNM and LxSM models, both successful and unsuccessful. Other operators
-can learn from these experiences, and the working group can assess whether
-structural (e.g., non-backward compatible) changes to the models are warranted.<a href="#section-5-5" class="pilcrow">¶</a></p>
+<p id="section-5-1">Both during the IAB NEMOPS workshop and as part of the ONSEN working
+group formation BoF session, operators have reported various
+difficulties which they experienced in implementing and using these
+models.  These difficulties arise both within a single service type
+and across service types.<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-5-2">The working group would benefit from collecting operators' concrete
+implementation experiences and best practices around the LxNM and
+LxSM models, both successful and unsuccessful.  Other operators can
+learn from these experiences, and the working group can assess whether
+structural (e.g., non-backward compatible) changes to the models are
+warranted.<a href="#section-5-2" class="pilcrow">¶</a></p>
+<div id="integration-within-a-single-service-type">
+<section id="section-5.1">
+        <h3 id="name-integration-within-a-single">
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-integration-within-a-single" class="section-name selfRef">Integration Within a Single Service Type</a>
+        </h3>
+<p id="section-5.1-1">The framework in <span>[<a href="#RFC8969" class="cite xref">RFC8969</a>]</span> proposes a hierarchical three-layer
+approach (service, network, and device models), intended to promote
+reusability and prevent feature duplication across management layers.
+Operators who followed this hierarchical approach and elected to
+deploy both LxSM and LxNM together did so in alignment with that
+architecture.  They report challenges in integrating the two models
+effectively, due to differences in parameter naming, data types, and
+the lack of guidance on integration logic.  One contributing factor is
+that the L3NM <span>[<a href="#RFC9182" class="cite xref">RFC9182</a>]</span> and L2NM <span>[<a href="#RFC9291" class="cite xref">RFC9291</a>]</span> reuse the VPN common model
+<span>[<a href="#RFC9181" class="cite xref">RFC9181</a>]</span>, whereas the L3SM <span>[<a href="#RFC8299" class="cite xref">RFC8299</a>]</span> and L2SM <span>[<a href="#RFC8466" class="cite xref">RFC8466</a>]</span> predate it
+and do not.  The VPN common model is meant to be reused by service
+models as well, including future revisions of the L3SM and L2SM
+<span>[<a href="#RFC9181" class="cite xref">RFC9181</a>]</span>.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.1-2">In the absence of standardized integration guidance, operators have
+resolved these challenges by implementing bespoke adaptation logic
+outside the abstraction framework.  The consequence is that each such
+deployment produces a custom, closed integration layer that is tightly
+coupled to a specific vendor stack or orchestrator implementation.
+These solutions are difficult to share, extend, or migrate, and
+reproduce the same integration effort across independent deployments.<a href="#section-5.1-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="composition-across-service-types">
+<section id="section-5.2">
+        <h3 id="name-composition-across-service-">
+<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-composition-across-service-" class="section-name selfRef">Composition Across Service Types</a>
+        </h3>
+<p id="section-5.2-1">Some operators report difficulties in selecting the relevant service
+model(s) for a given deployment scenario, and in applying them in
+real-world deployments.  The L2SM <span>[<a href="#RFC8466" class="cite xref">RFC8466</a>]</span>, L3SM <span>[<a href="#RFC8299" class="cite xref">RFC8299</a>]</span>, ACaaS
+<span>[<a href="#RFC9834" class="cite xref">RFC9834</a>]</span>, and NSS <span>[<a href="#I-D.ietf-teas-ietf-network-slice-nbi-yang" class="cite xref">I-D.ietf-teas-ietf-network-slice-nbi-yang</a>]</span> all
+define service abstractions at a similar level in adjacent domains.
+For TE networks, the VN model <span>[<a href="#RFC9731" class="cite xref">RFC9731</a>]</span>, developed for the ACTN
+framework <span>[<a href="#RFC8453" class="cite xref">RFC8453</a>]</span>, offers a further customer-facing abstraction.
+Insufficient guidance exists on how to effectively use and compose
+these service models in practice.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="lack-of-design-guidance-for-service-and-network-models">
+<section id="section-5.3">
+        <h3 id="name-lack-of-design-guidance-for">
+<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-lack-of-design-guidance-for" class="section-name selfRef">Lack of Design Guidance for Service and Network Models</a>
+        </h3>
+<p id="section-5.3-1">No design guidance exists for service and network models.  The YANG
+guidelines <span>[<a href="#RFC9907" class="cite xref">RFC9907</a>]</span> apply to all YANG modules and contain nothing
+specific to service and network models.  As a result, models that are
+developed independently, whether at different layers (LxSM and LxNM)
+or in adjacent domains (L2SM, L3SM, ACaaS, and NSS), use different
+names and data types for the same concepts, and reuse common groupings
+(for example, from the VPN common model <span>[<a href="#RFC9181" class="cite xref">RFC9181</a>]</span>) inconsistently.
+Design guidelines dedicated to service and network models, developed
+with the NETMOD Working Group, would address this.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 <div id="limited-observability-and-service-assurance">
@@ -1518,24 +1668,36 @@ structural (e.g., non-backward compatible) changes to the models are warranted.<
       <h2 id="name-limited-observability-and-s">
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-limited-observability-and-s" class="section-name selfRef">Limited Observability and Service Assurance</a>
       </h2>
-<p id="section-6-1">Existing service and network models focus on configuration and
-provide no standardised mechanism for reporting whether a service is
-being delivered as ordered.  This gap applies both to discrete
-operational state -- whether the service is up and fault-free at a
-given moment -- and to historical SLO compliance -- whether the service
-has met its contracted performance targets over a given period.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-1">Existing service and network models focus on configuration, and offer
+only limited means of reporting whether a service is being delivered
+as ordered.  The L3NM <span>[<a href="#RFC9182" class="cite xref">RFC9182</a>]</span> and L2NM <span>[<a href="#RFC9291" class="cite xref">RFC9291</a>]</span> reuse the service
+status grouping of the VPN common model <span>[<a href="#RFC9181" class="cite xref">RFC9181</a>]</span>, which combines a
+configured administrative status with a read-only operational status.
+The L3SM <span>[<a href="#RFC8299" class="cite xref">RFC8299</a>]</span> and L2SM <span>[<a href="#RFC8466" class="cite xref">RFC8466</a>]</span> only report the actual start
+and stop times of a site.  None of these models reports whether the
+service meets its SLOs, either at a given moment or over a given
+period.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <p id="section-6-2">SAIN (<span>[<a href="#RFC9417" class="cite xref">RFC9417</a>]</span>, <span>[<a href="#RFC9418" class="cite xref">RFC9418</a>]</span>) addresses observability internally within
 the provider domain through an assurance graph that enables operators
 to troubleshoot outages.  It is not designed to be exposed to
-customers or to the service model layer.  SAIN can contribute through
-a feedback loop from the SAIN Controller to the Service Orchestrator,
-which would then populate relevant state in LxSM/LxNM; however, that
-interworking is not currently defined.<a href="#section-6-2" class="pilcrow">¶</a></p>
+customers.  SAIN can contribute through the feedback loop from the
+SAIN Collector to the Service Orchestrator defined in <span>[<a href="#RFC9417" class="cite xref">RFC9417</a>]</span>.  The
+Service Orchestrator would then populate relevant state in LxSM/LxNM.
+However, that interworking is not currently defined.<a href="#section-6-2" class="pilcrow">¶</a></p>
 <p id="section-6-3"><span>[<a href="#RFC9375" class="cite xref">RFC9375</a>]</span> provides raw performance monitoring data but does not
 include a model for expressing the outcome of evaluating that data
 against the SLOs set in the service model.<a href="#section-6-3" class="pilcrow">¶</a></p>
-<p id="section-6-4">The gap is a customer-facing service delivery reporting layer that
-does not currently exist in LxSM or LxNM.<a href="#section-6-4" class="pilcrow">¶</a></p>
+<p id="section-6-4">The gap is therefore the reporting of SLO compliance: for each SLO
+set in the service model, whether it is met at a given moment and
+whether it has been met over a given period.  The commercial terms of
+a Service Level Agreement (SLA), such as penalties or credits, are
+out of scope.  The operator needs SLO compliance internally, for
+example to assess the service impact of a network incident and to
+prioritize its resolution <span>[<a href="#I-D.ietf-nmop-network-incident-yang" class="cite xref">I-D.ietf-nmop-network-incident-yang</a>]</span>; this
+places it at the network model (LxNM) level.  The customer may need
+it as evidence that the service is delivered as ordered, at the
+service model (LxSM) level.  Whether operators want to expose SLO
+compliance to their customers is an open question.<a href="#section-6-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="ossbss-interface-and-api-interoperability">
@@ -1568,13 +1730,13 @@ and deployments.<a href="#section-7.1-2" class="pilcrow">¶</a></p>
         <h3 id="name-tmf-api-based-semantics">
 <a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-tmf-api-based-semantics" class="section-name selfRef">TMF API-Based Semantics</a>
         </h3>
-<p id="section-7.2-1">Some operators use <span>[<a href="#TMF640" class="cite xref">TMF640</a>]</span>/<span>[<a href="#TMF641" class="cite xref">TMF641</a>]</span> as the northbound API for
+<p id="section-7.2-1">Some operators use <span>[<a href="#TMF640" class="cite xref">TMF640</a>]</span> and <span>[<a href="#TMF641" class="cite xref">TMF641</a>]</span> as the northbound API for
 service ordering from their BSS.  There is no specification of how
 these interfaces can be aligned with YANG service and network models.
 Operators must either pay commercial OSS/BSS vendors to build bespoke
 interfaces or build and maintain their own adaptation layer.  The
 absence of a defined API creates integration complexity, lack of
-reuseability, vendor lock-in risk, and inconsistent implementations
+reusability, vendor lock-in risk, and inconsistent implementations
 across deployments.<a href="#section-7.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1585,9 +1747,9 @@ across deployments.<a href="#section-7.2-1" class="pilcrow">¶</a></p>
       <h2 id="name-insufficient-guidance-for-i">
 <a href="#section-8" class="section-number selfRef">8. </a><a href="#name-insufficient-guidance-for-i" class="section-name selfRef">Insufficient Guidance for Implementing YANG-based Orchestration</a>
       </h2>
-<p id="section-8-1">With the YANG Data Store <span>[<a href="#RFC7950" class="cite xref">RFC7950</a>]</span> and the NMDA architecture
-<span>[<a href="#RFC8342" class="cite xref">RFC8342</a>]</span> the IETF has standardized a clear operational model for
-exposing configuration and operational state from an individual
+<p id="section-8-1">With YANG <span>[<a href="#RFC7950" class="cite xref">RFC7950</a>]</span> and the Network Management Datastore Architecture
+(NMDA) <span>[<a href="#RFC8342" class="cite xref">RFC8342</a>]</span>, the IETF has standardized a clear operational model
+for exposing configuration and operational state from an individual
 NETCONF/RESTCONF server.<a href="#section-8-1" class="pilcrow">¶</a></p>
 <p id="section-8-2">YANG has since gained widespread adoption as a schema language for
 describing the data model at various abstraction layers, above the
@@ -1604,8 +1766,8 @@ implement them.<a href="#section-8-3" class="pilcrow">¶</a></p>
 and a much more concrete service stack.  This includes a requirement
 for clear guidelines on how and when to combine IETF standardized
 models with vendor models and user models at each layer.  Further
-guidance is needed on the interactions between the Service and
-Network Models.  Previous IETF work has attempted to define an exact
+guidance is needed on the interactions between service models and
+network models.  Previous IETF work has attempted to define an exact
 mapping between these layers, which was determined to be impractical,
 yet guidance on how to manage these interactions is still needed.<a href="#section-8-4" class="pilcrow">¶</a></p>
 <div id="other-southbound-management-interfaces">
@@ -1618,12 +1780,18 @@ network controllers, some of which are YANG model-driven, and others
 that are not.  Vendor-specific APIs, and legacy management mechanisms
 such as CLI and SNMP remain prevalent.  A mix of these interfaces is
 common even within a single deployment.<a href="#section-8.1-1" class="pilcrow">¶</a></p>
-<p id="section-8.1-2">Operators require a standardized approach to integrating non-YANG
+<p id="section-8.1-2">Even where devices are YANG model-driven, the device models in use
+are not uniform.  Operators combine IETF device models, OpenConfig
+models <span>[<a href="#OPENCONFIG" class="cite xref">OPENCONFIG</a>]</span>, and vendor-native models, often within the same
+network and sometimes on the same device.  The orchestration stack
+has to map service and network abstractions onto each of these model
+sets.<a href="#section-8.1-2" class="pilcrow">¶</a></p>
+<p id="section-8.1-3">Operators require a standardized approach to integrating non-YANG
 modeled devices into YANG-model driven orchestration systems.  This
 includes the ability to apply a YANG-modeled intent to non-NETCONF/
 RESTCONF devices, and to collect telemetry data from non-YANG modeled
 devices in a way that can be correlated with YANG modeled service
-state and performance data.<a href="#section-8.1-2" class="pilcrow">¶</a></p>
+state and performance data.<a href="#section-8.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1635,7 +1803,7 @@ state and performance data.<a href="#section-8.1-2" class="pilcrow">¶</a></p>
       </h2>
 <p id="section-9-1">The following problem areas were raised during the IETF126 ONSEN work
 group meeting and subsequent mailing list exchanges.  They are
-currently insufficiently developed or prioritised for inclusion in the
+currently insufficiently developed or prioritized for inclusion in the
 core problem statement.  They are documented here for completeness
 and to solicit community input on whether and how they should be
 addressed by ONSEN or other working groups.<a href="#section-9-1" class="pilcrow">¶</a></p>
@@ -1660,7 +1828,7 @@ a later revision.<a href="#section-9.1-1" class="pilcrow">¶</a></p>
 <a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-secure-handling-of-secrets-" class="section-name selfRef">Secure Handling of Secrets in Orchestration Workflows</a>
         </h3>
 <p id="section-9.2-1">Device-level configuration often requires credentials, authentication
-keys, or other sensitive data.  There is currently no standardised
+keys, or other sensitive data.  There is currently no standardized
 mechanism for referencing sensitive information securely across the
 orchestration stack and resolving it only at the point of device
 configuration.  Whether this belongs within the scope of ONSEN,
@@ -1677,11 +1845,19 @@ discussion.<a href="#section-9.2-1" class="pilcrow">¶</a></p>
 abstractions to underlying infrastructure resources in a generic,
 technology-independent way.  Existing work addresses this problem in
 specific contexts (e.g., TE-based approaches in TEAS) but no broadly
-applicable mechanism exists.  The ONSEN charter defines the device
-layer as the lowest layer in scope; mapping below the device layer is
-therefore out of scope.  Further information from the community on
-the exact problem being identified is needed before this item can be
-evaluated for inclusion.<a href="#section-9.3-1" class="pilcrow">¶</a></p>
+applicable mechanism exists.  The ONSEN charter builds the abstraction
+layer on device-level YANG models, leaves device-level and
+technology-specific modeling to the respective working groups, and
+places network topology models out of scope.  Defining new underlay or
+topology representations is therefore out of scope for ONSEN.  What
+may remain in scope is how service and network abstractions refer to
+underlay resources that are modeled elsewhere.  For example, the SAP
+model <span>[<a href="#RFC9408" class="cite xref">RFC9408</a>]</span>, which the charter lists for update, augments the
+network topology model <span>[<a href="#RFC8345" class="cite xref">RFC8345</a>]</span>, and the network attachment circuit
+model <span>[<a href="#RFC9835" class="cite xref">RFC9835</a>]</span> augments both.  Both are therefore built on network
+topology models, which the charter places out of scope.  Further
+information from the community on the exact problem being identified
+is needed before this item can be evaluated for inclusion.<a href="#section-9.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="absence-of-reusable-service-configuration-constructs">
@@ -1695,8 +1871,11 @@ site deployment patterns.  Operators must manually configure each
 service instance, which increases the risk of misconfiguration and
 reduces operational efficiency.<a href="#section-9.4-1" class="pilcrow">¶</a></p>
 <p id="section-9.4-2">YANG Configuration Templates <span>[<a href="#I-D.tt-netmod-yang-config-templates" class="cite xref">I-D.tt-netmod-yang-config-templates</a>]</span>,
-being worked on in NETMOD already provide a generic solution that
-addresses repetitive YANG configuration instances.<a href="#section-9.4-2" class="pilcrow">¶</a></p>
+being worked on in NETMOD, provide a generic mechanism for repetitive
+YANG configuration instances.  The open question for ONSEN is whether
+that mechanism is sufficient for common LxSM site deployment patterns,
+or whether service-model-specific guidance or constructs are also
+needed.<a href="#section-9.4-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="abstractions-for-telco-cloud-scenarios">
@@ -1713,7 +1892,7 @@ application resources.<a href="#section-9.5-1" class="pilcrow">¶</a></p>
 network and compute characteristics, but current workflows often depend
 on multiple cloud managers, network controllers, monitoring systems,
 and inventory repositories. This complexity can slow admission control
-and service instantiation. Better abstractions can provide a consistent
+and service instantiation.  Better abstractions can provide a consistent
 view of infrastructure capabilities so orchestration systems can make
 faster decisions without exposing implementation detail.<a href="#section-9.5-2" class="pilcrow">¶</a></p>
 </section>
@@ -1733,7 +1912,30 @@ faster decisions without exposing implementation detail.<a href="#section-9.5-2"
       <h2 id="name-security-considerations">
 <a href="#section-11" class="section-number selfRef">11. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-11-1">TODO<a href="#section-11-1" class="pilcrow">¶</a></p>
+<p id="section-11-1">This document describes problems and does not define any protocol or
+data model.  It therefore introduces no new security considerations
+by itself.  However, several of the problems it describes have
+security implications that solutions will need to address:<a href="#section-11-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-11-2.1">
+          <p id="section-11-2.1.1">Exposing service state, SLO status, or service health to customers
+reveals information about the provider network.  Solutions need to
+control which information is exposed, and to whom.  <span>[<a href="#RFC9418" class="cite xref">RFC9418</a>]</span>
+restricts access to assurance data for similar reasons.<a href="#section-11-2.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-11-2.2">
+          <p id="section-11-2.2.1">Northbound APIs toward OSS/BSS systems, and mappings to external
+frameworks such as the TM Forum APIs, add interfaces through which
+services can be ordered or modified.  Each of these interfaces needs
+authentication, authorization, and auditing consistent with the
+YANG-based interfaces it fronts.<a href="#section-11-2.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-11-2.3">
+          <p id="section-11-2.3.1">Orchestration workflows carry credentials and keys down to the
+devices (see the Secure Handling of Secrets in Orchestration
+Workflows section).<a href="#section-11-2.3.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
 </section>
 </div>
 <div id="sec-informative-references">
@@ -1742,6 +1944,14 @@ faster decisions without exposing implementation detail.<a href="#section-9.5-2"
 <a href="#section-12" class="section-number selfRef">12. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
       </h2>
 <dl class="references">
+<dt id="I-D.ietf-netmod-yang-semver">[I-D.ietf-netmod-yang-semver]</dt>
+      <dd>
+<span class="refAuthor">Clarke, J.</span>, <span class="refAuthor">Wilton, R.</span>, <span class="refAuthor">Rahman, R.</span>, <span class="refAuthor">Lengyel, B.</span>, <span class="refAuthor">Sterne, J.</span>, and <span class="refAuthor">B. Claise</span>, <span class="refTitle">"YANG Semantic Versioning"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-netmod-yang-semver-29</span>, <time datetime="2026-10-06" class="refDate">6 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-netmod-yang-semver-29">https://datatracker.ietf.org/doc/html/draft-ietf-netmod-yang-semver-29</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-nmop-network-incident-yang">[I-D.ietf-nmop-network-incident-yang]</dt>
+      <dd>
+<span class="refAuthor">Hu, T.</span>, <span class="refAuthor">Contreras, L. M.</span>, <span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Davis, N.</span>, and <span class="refAuthor">C. Feng</span>, <span class="refTitle">"A YANG Data Model for Network Incident Management"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-nmop-network-incident-yang-20</span>, <time datetime="2026-10-16" class="refDate">16 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-nmop-network-incident-yang-20">https://datatracker.ietf.org/doc/html/draft-ietf-nmop-network-incident-yang-20</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="I-D.ietf-teas-ietf-network-slice-nbi-yang">[I-D.ietf-teas-ietf-network-slice-nbi-yang]</dt>
       <dd>
 <span class="refAuthor">Wu, B.</span>, <span class="refAuthor">Dhody, D.</span>, <span class="refAuthor">Rokui, R.</span>, <span class="refAuthor">Saad, T.</span>, and <span class="refAuthor">J. Mullooly</span>, <span class="refTitle">"A YANG Data Model for the RFC 9543 Network Slice Service"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-teas-ietf-network-slice-nbi-yang-26</span>, <time datetime="2026-05-26" class="refDate">26 May 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-teas-ietf-network-slice-nbi-yang-26">https://datatracker.ietf.org/doc/html/draft-ietf-teas-ietf-network-slice-nbi-yang-26</a>&gt;</span>. </dd>
@@ -1752,11 +1962,15 @@ faster decisions without exposing implementation detail.<a href="#section-9.5-2"
 <dd class="break"></dd>
 <dt id="LxNM-Updates">[LxNM-Updates]</dt>
       <dd>
-<span class="refAuthor">LxNM-Updates Contributors</span>, <span class="refTitle">"LxNM-Updates"</span>, <span>n.d.</span>, <span>&lt;<a href="https://github.com/sbarguil/LxNM-Updates">https://github.com/sbarguil/LxNM-Updates</a>&gt;</span>. </dd>
+<span class="refAuthor">ONSEN Working Group</span>, <span class="refTitle">"LxNM-Updates"</span>, <span>n.d.</span>, <span>&lt;<a href="https://github.com/ietf-wg-onsen/LxNM-Updates">https://github.com/ietf-wg-onsen/LxNM-Updates</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="NEMOPS">[NEMOPS]</dt>
+<dt id="OPENCONFIG">[OPENCONFIG]</dt>
       <dd>
-<span class="refTitle">"IAB Workshop Report: Next Era of Network Management Operations (NEMOPS)"</span>, <span>n.d.</span>, <span>&lt;<a href="https://datatracker.ietf.org/doc/draft-ietf-nemops-workshop-report/">https://datatracker.ietf.org/doc/draft-ietf-nemops-workshop-report/</a>&gt;</span>. </dd>
+<span class="refAuthor">OpenConfig</span>, <span class="refTitle">"OpenConfig"</span>, <span>n.d.</span>, <span>&lt;<a href="https://www.openconfig.net/">https://www.openconfig.net/</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3535">[RFC3535]</dt>
+      <dd>
+<span class="refAuthor">Schoenwaelder, J.</span>, <span class="refTitle">"Overview of the 2002 IAB Network Management Workshop"</span>, <span class="seriesInfo">RFC 3535</span>, <span class="seriesInfo">DOI 10.17487/RFC3535</span>, <time datetime="2003-05" class="refDate">May 2003</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3535">https://www.rfc-editor.org/rfc/rfc3535</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC7950">[RFC7950]</dt>
       <dd>
@@ -1778,13 +1992,33 @@ faster decisions without exposing implementation detail.<a href="#section-9.5-2"
       <dd>
 <span class="refAuthor">Bjorklund, M.</span>, <span class="refAuthor">Schoenwaelder, J.</span>, <span class="refAuthor">Shafer, P.</span>, <span class="refAuthor">Watsen, K.</span>, and <span class="refAuthor">R. Wilton</span>, <span class="refTitle">"Network Management Datastore Architecture (NMDA)"</span>, <span class="seriesInfo">RFC 8342</span>, <span class="seriesInfo">DOI 10.17487/RFC8342</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8342">https://www.rfc-editor.org/rfc/rfc8342</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC8345">[RFC8345]</dt>
+      <dd>
+<span class="refAuthor">Clemm, A.</span>, <span class="refAuthor">Medved, J.</span>, <span class="refAuthor">Varga, R.</span>, <span class="refAuthor">Bahadur, N.</span>, <span class="refAuthor">Ananthakrishnan, H.</span>, and <span class="refAuthor">X. Liu</span>, <span class="refTitle">"A YANG Data Model for Network Topologies"</span>, <span class="seriesInfo">RFC 8345</span>, <span class="seriesInfo">DOI 10.17487/RFC8345</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8345">https://www.rfc-editor.org/rfc/rfc8345</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8453">[RFC8453]</dt>
+      <dd>
+<span class="refAuthor">Ceccarelli, D., Ed.</span> and <span class="refAuthor">Y. Lee, Ed.</span>, <span class="refTitle">"Framework for Abstraction and Control of TE Networks (ACTN)"</span>, <span class="seriesInfo">RFC 8453</span>, <span class="seriesInfo">DOI 10.17487/RFC8453</span>, <time datetime="2018-08" class="refDate">August 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8453">https://www.rfc-editor.org/rfc/rfc8453</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC8466">[RFC8466]</dt>
       <dd>
 <span class="refAuthor">Wen, B.</span>, <span class="refAuthor">Fioccola, G., Ed.</span>, <span class="refAuthor">Xie, C.</span>, and <span class="refAuthor">L. Jalil</span>, <span class="refTitle">"A YANG Data Model for Layer 2 Virtual Private Network (L2VPN) Service Delivery"</span>, <span class="seriesInfo">RFC 8466</span>, <span class="seriesInfo">DOI 10.17487/RFC8466</span>, <time datetime="2018-10" class="refDate">October 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8466">https://www.rfc-editor.org/rfc/rfc8466</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC8512">[RFC8512]</dt>
+      <dd>
+<span class="refAuthor">Boucadair, M., Ed.</span>, <span class="refAuthor">Sivakumar, S.</span>, <span class="refAuthor">Jacquenet, C.</span>, <span class="refAuthor">Vinapamula, S.</span>, and <span class="refAuthor">Q. Wu</span>, <span class="refTitle">"A YANG Module for Network Address Translation (NAT) and Network Prefix Translation (NPT)"</span>, <span class="seriesInfo">RFC 8512</span>, <span class="seriesInfo">DOI 10.17487/RFC8512</span>, <time datetime="2019-01" class="refDate">January 2019</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8512">https://www.rfc-editor.org/rfc/rfc8512</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8519">[RFC8519]</dt>
+      <dd>
+<span class="refAuthor">Jethanandani, M.</span>, <span class="refAuthor">Agarwal, S.</span>, <span class="refAuthor">Huang, L.</span>, and <span class="refAuthor">D. Blair</span>, <span class="refTitle">"YANG Data Model for Network Access Control Lists (ACLs)"</span>, <span class="seriesInfo">RFC 8519</span>, <span class="seriesInfo">DOI 10.17487/RFC8519</span>, <time datetime="2019-03" class="refDate">March 2019</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8519">https://www.rfc-editor.org/rfc/rfc8519</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC8969">[RFC8969]</dt>
       <dd>
 <span class="refAuthor">Wu, Q., Ed.</span>, <span class="refAuthor">Boucadair, M., Ed.</span>, <span class="refAuthor">Lopez, D.</span>, <span class="refAuthor">Xie, C.</span>, and <span class="refAuthor">L. Geng</span>, <span class="refTitle">"A Framework for Automating Service and Network Management with YANG"</span>, <span class="seriesInfo">RFC 8969</span>, <span class="seriesInfo">DOI 10.17487/RFC8969</span>, <time datetime="2021-01" class="refDate">January 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8969">https://www.rfc-editor.org/rfc/rfc8969</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9181">[RFC9181]</dt>
+      <dd>
+<span class="refAuthor">Barguil, S.</span>, <span class="refAuthor">Gonzalez de Dios, O., Ed.</span>, <span class="refAuthor">Boucadair, M., Ed.</span>, and <span class="refAuthor">Q. Wu</span>, <span class="refTitle">"A Common YANG Data Model for Layer 2 and Layer 3 VPNs"</span>, <span class="seriesInfo">RFC 9181</span>, <span class="seriesInfo">DOI 10.17487/RFC9181</span>, <time datetime="2022-02" class="refDate">February 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9181">https://www.rfc-editor.org/rfc/rfc9181</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9182">[RFC9182]</dt>
       <dd>
@@ -1814,13 +2048,29 @@ faster decisions without exposing implementation detail.<a href="#section-9.5-2"
       <dd>
 <span class="refAuthor">Farrel, A., Ed.</span>, <span class="refAuthor">Drake, J., Ed.</span>, <span class="refAuthor">Rokui, R.</span>, <span class="refAuthor">Homma, S.</span>, <span class="refAuthor">Makhijani, K.</span>, <span class="refAuthor">Contreras, L.</span>, and <span class="refAuthor">J. Tantsura</span>, <span class="refTitle">"A Framework for Network Slices in Networks Built from IETF Technologies"</span>, <span class="seriesInfo">RFC 9543</span>, <span class="seriesInfo">DOI 10.17487/RFC9543</span>, <time datetime="2024-03" class="refDate">March 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9543">https://www.rfc-editor.org/rfc/rfc9543</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC9731">[RFC9731]</dt>
+      <dd>
+<span class="refAuthor">Lee, Y., Ed.</span>, <span class="refAuthor">Dhody, D., Ed.</span>, <span class="refAuthor">Ceccarelli, D.</span>, <span class="refAuthor">Bryskin, I.</span>, and <span class="refAuthor">B. Yoon</span>, <span class="refTitle">"A YANG Data Model for Virtual Network (VN) Operations"</span>, <span class="seriesInfo">RFC 9731</span>, <span class="seriesInfo">DOI 10.17487/RFC9731</span>, <time datetime="2025-03" class="refDate">March 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9731">https://www.rfc-editor.org/rfc/rfc9731</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC9834">[RFC9834]</dt>
       <dd>
 <span class="refAuthor">Boucadair, M., Ed.</span>, <span class="refAuthor">Roberts, R., Ed.</span>, <span class="refAuthor">Gonzalez de Dios, O.</span>, <span class="refAuthor">Barguil, S.</span>, and <span class="refAuthor">B. Wu</span>, <span class="refTitle">"YANG Data Models for Bearers and Attachment Circuits as a Service (ACaaS)"</span>, <span class="seriesInfo">RFC 9834</span>, <span class="seriesInfo">DOI 10.17487/RFC9834</span>, <time datetime="2025-09" class="refDate">September 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9834">https://www.rfc-editor.org/rfc/rfc9834</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC9835">[RFC9835]</dt>
+      <dd>
+<span class="refAuthor">Boucadair, M., Ed.</span>, <span class="refAuthor">Roberts, R.</span>, <span class="refAuthor">Gonzalez de Dios, O.</span>, <span class="refAuthor">Barguil, S.</span>, and <span class="refAuthor">B. Wu</span>, <span class="refTitle">"A Network YANG Data Model for Attachment Circuits"</span>, <span class="seriesInfo">RFC 9835</span>, <span class="seriesInfo">DOI 10.17487/RFC9835</span>, <time datetime="2025-09" class="refDate">September 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9835">https://www.rfc-editor.org/rfc/rfc9835</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9907">[RFC9907]</dt>
+      <dd>
+<span class="refAuthor">Bierman, A.</span>, <span class="refAuthor">Boucadair, M., Ed.</span>, and <span class="refAuthor">Q. Wu</span>, <span class="refTitle">"Guidelines for Authors and Reviewers of Documents Containing YANG Data Models"</span>, <span class="seriesInfo">BCP 216</span>, <span class="seriesInfo">RFC 9907</span>, <span class="seriesInfo">DOI 10.17487/RFC9907</span>, <time datetime="2026-03" class="refDate">March 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9907">https://www.rfc-editor.org/rfc/rfc9907</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC9922">[RFC9922]</dt>
       <dd>
 <span class="refAuthor">Ma, Q., Ed.</span>, <span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Boucadair, M., Ed.</span>, and <span class="refAuthor">D. King</span>, <span class="refTitle">"A Common YANG Data Model for Scheduling"</span>, <span class="seriesInfo">RFC 9922</span>, <span class="seriesInfo">DOI 10.17487/RFC9922</span>, <time datetime="2026-03" class="refDate">March 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9922">https://www.rfc-editor.org/rfc/rfc9922</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9968">[RFC9968]</dt>
+      <dd>
+<span class="refAuthor">Hardaker, W.</span> and <span class="refAuthor">D. Dhody</span>, <span class="refTitle">"Report from the IAB Workshop on the Next Era of Network Management Operations (NEMOPS)"</span>, <span class="seriesInfo">RFC 9968</span>, <span class="seriesInfo">DOI 10.17487/RFC9968</span>, <time datetime="2026-05" class="refDate">May 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9968">https://www.rfc-editor.org/rfc/rfc9968</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="TMF640">[TMF640]</dt>
       <dd>
