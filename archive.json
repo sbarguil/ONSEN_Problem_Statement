@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T05:44:59.109647+00:00",
+  "timestamp": "2026-12-08T09:45:38.760611+00:00",
   "repo": "sbarguil/ONSEN_Problem_Statement",
   "labels": [
     {
@@ -49,7 +49,40 @@
       "color": "ffffff"
     }
   ],
-  "issues": [],
+  "issues": [
+    {
+      "number": 3,
+      "id": "I_kwDOTCmW7c8AAAABlzshAQ",
+      "title": "Benoit's Comments",
+      "url": "https://github.com/sbarguil/ONSEN_Problem_Statement/issues/3",
+      "state": "OPEN",
+      "author": "sbarguil",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Dear all,\n\nI reviewed this draft, in light of my old https://datatracker.ietf.org/doc/draft-xie-onsen-problem-statement/01/ and with the goal to focus on the \"Limited Observability and Service Assurance\", which would need more attention in ONSEN IMO.\n\nDoing that, I found a series of issues, which I started to document in a long email.\nIn the process, I started to update my local draft version with nits correction thinking about a PR, then  I addressed editorial issues, then bigger issues...\nIn the end, attached is a temp version for v02, along with the RFCDiff is attached.\nAll changes are subject to the WG discussion. \nBottom line: I support the WG adoption\n\nHere is my high level feedback.\n\n- This document describes the problem space for the ONSEN Working Group, identifying the operational gaps and deficiencies in existing IETF service and network abstraction models that complicate, or prevent effective end-to-end automation.\n\ncomplicate or prevent effective end-to-end automation, of what? A single service type (LxSM and corresponding LxNM)? I guess we mean here: integrated automation of different service types, by reusing code, no?\nThese are two different problem spaces and but the draft doesn't clearly say so.\nAs as example of the second problem space, I hope that we will have new YANG Guidelines, dedicated to the network and service YANG modules, with an update to RFC9907\nNote: we somehow tried to have a reusable YANG block with SUPA, https://datatracker.ietf.org/wg/supa/about/, but that WG was concluded without outcomes.\n\nOLD:\nThis document describes the problem space for the ONSEN Working\nGroup, identifying the operational gaps and deficiencies in existing\nIETF service and network abstraction models that complicate, or\nprevent effective end-to-end automation.\n\nNEW:\nThis document describes the problem space for the ONSEN Working\nGroup, identifying the operational gaps and deficiencies in existing\nIETF service and network abstraction models. These gaps complicate\nor prevent automation in two ways: within a single service type,\nfrom the service model through the network model down to the\ndevices, and across service types, where models defined\nindependently are difficult to combine and to implement with common\ntooling.\n\n-\nIn addition, despite the availability of numerous YANG data models - covering configuration, assurance, and fault management - and the ongoing effort to make these models coexist within a common framework under the IETF umbrella, operators continue to face significant challenges in operationalizing YANG-based service APIs in a consistent, scalable, and interoperable manner. While models such as the L3SM, L2SM, L3NM, L2NM, AC/SAP abstractions and Network Slice Service each address specific aspects of service delivery, it is not always clear which models should be used together, in which scenarios, or to what extent a given implementation actually supports the full model. The usage of these APIs remains fragmented - often partially implemented - and difficult to automate end-to-end. In practice, APIs generated from similar YANG models often differ in  service semantics, and the lack of clear guidance on model composition and interoperability complicates integration across systems, vendors, and deployment environments.\n...\n\nAbstraction: The process of defining simplified, high-level constructs that represent network and service-level capabilities, while hiding the details of their underlying realization. Abstraction enables interaction between management and automation systems without requiring direct exposure of device-specific configurations or protocol behaviors.\n\nThe draft speaks about network and service-level capabilities.\nRFC 8199 speaks of Network Service Modules (see figure 1). So not sure what distinction this draft does between \"network and service-level capabilities\"? In other words, the draft could make a better distinction between service and network element YANG models.\nEx: ACL is what? network or service? or device?\n\nBased on RFC8309, there is a better fit with the different concepts.\nI believe we need to have propre definitions, once for all, for the IETF, and in all ONSEN documents\nThe issue is that the definitions come from different documents.\nI propose to reuse those definitions:\n\n   This document makes use of the following terms defined in [RFC7950].\n   For the reader's convenience, their definitions are copied below:\n\n   Data Model:  A data model describes how data is represented and\n      accessed.\n\n   Module:  A YANG module defines hierarchies of schema nodes.  With its\n      definitions and the definitions it imports or includes from\n      elsewhere, a module is self-contained and \"compilable\".\n\n   This document makes use of the following term defined in [RFC8309].\n   For the reader's convenience, the first part of its definition is\n   copied below:\n\n   Service Model:  A service model is a specific type of data model.  It\n      describes a service and the parameters of the service in a\n      portable way that can be used uniformly and independent of the\n      equipment and operating environment.\n\n   [RFC8309] further divides service models into customer service models\n   and service delivery models.\n\n   This document makes use of the following terms defined in [RFC8969].\n   For the reader's convenience, their definitions are copied below:\n\n   Network Model:  Describes a network-level abstraction (or a subset of\n      aspects of a network infrastructure), including devices and their\n      subsystems, and relevant protocols operating at the link and\n      network layers across multiple devices.  This model corresponds to\n      the network configuration model discussed in [RFC8309].\n\n      It can be used by a network operator to allocate resources (e.g.,\n      tunnel resource, topology resource) for the service or schedule\n      resources to meet the service requirements defined in a service\n      model.\n\n   Device Model:  Refers to the Network Element YANG data model\n      described in [RFC8199] or the device configuration model discussed\n      in [RFC8309].\n\n      Device models are also used to refer to model a function embedded\n      in a device (e.g., Network Address Translation (NAT) [RFC8512],\n      Access Control Lists (ACLs) [RFC8519]).\n\n\n\n- \"The ONSEN charter defines the device layer as the lowest layer in scope; mapping below the device layer is therefore out of scope.\"\nit's not clear what is meant. So we stop at the Network Model?\n\n- \n8.1.  Other Southbound Management Interfaces\nI don't believe ONSEN should do anything about that\n\nRegards, Benoit",
+      "createdAt": "2026-12-06T20:05:49Z",
+      "updatedAt": "2026-12-07T00:32:37Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 4,
+      "id": "I_kwDOTCmW7c8AAAABlzs3HQ",
+      "title": "Cancan Feedback",
+      "url": "https://github.com/sbarguil/ONSEN_Problem_Statement/issues/4",
+      "state": "OPEN",
+      "author": "sbarguil",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Hi:\n    Just one tiny thing in Section 6 \u2014 I think the SAIN collector (not the SAIN controller) forms a feedback loop with the Service Orchestrator (RFC 9417 Figure 1: SAIN Architecture ).\n    Thank you and Best regards,\n\nCancan Huang\nChina Telecom",
+      "createdAt": "2026-12-06T20:06:17Z",
+      "updatedAt": "2026-12-07T00:42:43Z",
+      "closedAt": null,
+      "comments": []
+    }
+  ],
   "pulls": [
     {
       "number": 1,
@@ -293,6 +326,58 @@
           ]
         }
       ]
+    },
+    {
+      "number": 5,
+      "id": "PR_kwDOTCmW7c8AAAABUp7pwQ",
+      "title": "Benoits Update draft-kbf-onsen-problem-statement.md",
+      "url": "https://github.com/sbarguil/ONSEN_Problem_Statement/pull/5",
+      "state": "OPEN",
+      "author": "sbarguil",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-06T22:17:53Z",
+      "updatedAt": "2026-12-07T00:13:24Z",
+      "baseRepository": "sbarguil/ONSEN_Problem_Statement",
+      "baseRefName": "main",
+      "baseRefOid": "f039155049d088d9f370b0bd0e55fad615aa407a",
+      "headRepository": "sbarguil/ONSEN_Problem_Statement",
+      "headRefName": "Benoits-Review",
+      "headRefOid": "cd0ce0efa0c7f8202129b7a5552ecaefdba18e46",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 6,
+      "id": "PR_kwDOTCmW7c8AAAABUrNyng",
+      "title": "Nit Update draft-kbf-onsen-problem-statement.md",
+      "url": "https://github.com/sbarguil/ONSEN_Problem_Statement/pull/6",
+      "state": "OPEN",
+      "author": "sbarguil",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "r/controller/collector \n\n#4 ",
+      "createdAt": "2026-12-07T00:39:09Z",
+      "updatedAt": "2026-12-07T00:39:09Z",
+      "baseRepository": "sbarguil/ONSEN_Problem_Statement",
+      "baseRefName": "main",
+      "baseRefOid": "f039155049d088d9f370b0bd0e55fad615aa407a",
+      "headRepository": "sbarguil/ONSEN_Problem_Statement",
+      "headRefName": "sbarguil-patch-1",
+      "headRefOid": "9f29032cb4f4d2346acad48ee5351303e65c7593",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
